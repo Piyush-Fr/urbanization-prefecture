@@ -3,6 +3,7 @@
 > An end-to-end spatial machine learning pipeline for predicting prefecture-level population change across Japan's 47 prefectures, deployed as an interactive web dashboard.
 
 **🔗 Live Demo: [nihonurbanization.vercel.app](https://nihonurbanization.vercel.app)**
+**📝 Research Paper: [Here](https://www.ijprems.com/research-paper/explaining-prefecturelevel-population-change-using-ridge-regression-spatial-diagnostics)**
 
 ---
 
