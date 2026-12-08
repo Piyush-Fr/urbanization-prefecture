@@ -5,6 +5,14 @@
 **🔗 Live Demo: [nihonurbanization.vercel.app](https://nihonurbanization.vercel.app)**
 **📝 Research Paper: [Here](https://www.ijprems.com/research-paper/explaining-prefecturelevel-population-change-using-ridge-regression-spatial-diagnostics)**
 
+### At a glance
+- **Question:** which factors explain why some of Japan's 47 prefectures lost population faster than others (2020–2024)?
+- **Data:** official e-Stat population statistics, prefecture GDP, housing vacancy, geospatial boundaries.
+- **Model:** Ridge regression, chosen over XGBoost and a spatial lag model because of the small sample (n = 47); validated with leave-one-out CV.
+- **Result:** LOOCV **R² 0.914**, MAE **0.39 percentage points**. Aging rate and net migration are the strongest drivers.
+- **Spatial check:** residuals are still spatially clustered (Moran's I = 0.38, p = 0.001), so regional effects remain — the main direction for improvement.
+- **Stack:** Python (scikit-learn, geopandas, PySAL) · FastAPI · Next.js + Leaflet dashboard with a what-if simulator.
+
 ---
 
 ## Table of Contents
