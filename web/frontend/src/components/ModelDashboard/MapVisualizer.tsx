@@ -121,19 +121,32 @@ export default function MapVisualizer({
   // "Hokkai Do" must become "Hokkaido" (same rule as the Python pipeline), not "Hokkai".
   const cleanName = (name: string) => name ? name.replace(/^Hokkai Do$/i, 'Hokkaido').replace(/\s*(Fu|To|Ken|Prefecture)$/i, '').trim() : '';
 
-  // 1. Prepare Data Map
+  // 1. Static per-prefecture data (does not depend on the what-if sliders)
   const dataMap = useMemo(() => {
     const map = new Map<string, any>();
     if (!spatialData) return map;
-    
-    spatialData.forEach((d) => {
-      map.set(d.prefecture_en.toLowerCase(), { ...d, adjusted_change: simulatedChange(d, shifts, features) });
-    });
-
+    spatialData.forEach((d) => map.set(d.prefecture_en.toLowerCase(), d));
     return map;
+  }, [spatialData]);
+
+  // Prediction colours are the only thing the sliders change: compute them on their own,
+  // so moving a slider restyles the existing shapes instead of rebuilding the whole layer.
+  const predColors = useMemo(() => {
+    const colors = new Map<string, string>();
+    spatialData?.forEach((d) => {
+      const val = simulatedChange(d, shifts, features);
+      const m = d.national_median;
+      colors.set(d.prefecture_en.toLowerCase(),
+        val < m - 2.5 ? '#d73027'        // way worse than the national median
+        : val < m - 0.5 ? '#fc8d59'      // worse
+        : val <= m + 0.5 ? '#fee090'     // around the median
+        : val <= m + 2.5 ? '#e0f3f8'     // better
+        : '#4575b4');                    // way better
+    });
+    return colors;
   }, [spatialData, shifts, features]);
 
-  // 2. Enrich GeoJSON Features
+  // 2. Enrich GeoJSON Features (static: rebuilt only when the data itself changes)
   const enrichedGeoJson = useMemo(() => {
     if (!geoJson || !geoJson.features) return null;
     
@@ -151,19 +164,6 @@ export default function MapVisualizer({
           id: idx,
           prefecture_en: hasData ? data.prefecture_en || cleanName(rawName) : '',
         };
-
-        // Compute colors with strict coalescing fallbacks
-        let predColor = '#2a2a2a';
-        if (hasData && typeof data.adjusted_change === 'number') {
-          const val = data.adjusted_change;
-          const baselineMedian = data.national_median;
-          if (val < baselineMedian - 2.5) predColor = '#d73027'; // Way worse than baseline median
-          else if (val < baselineMedian - 0.5) predColor = '#fc8d59'; // Worse than baseline median
-          else if (val <= baselineMedian + 0.5) predColor = '#fee090'; // Around baseline median
-          else if (val <= baselineMedian + 2.5) predColor = '#e0f3f8'; // Better than baseline median
-          else predColor = '#4575b4'; // Way better than baseline median
-        }
-        newProps.prediction_color = predColor;
 
         let resColor = '#2a2a2a';
         if (hasData && typeof data.residual === 'number') {
@@ -196,15 +196,25 @@ export default function MapVisualizer({
 
   // Handle styles
   const styleFeature = (feature: any) => {
-    const colorProp = mapLayer === 'prediction' ? 'prediction_color' : mapLayer === 'residual' ? 'residual_color' : 'hotspot_color';
+    const p = feature.properties;
+    const fill = mapLayer === 'prediction' ? predColors.get((p.prefecture_en || '').toLowerCase())
+      : mapLayer === 'residual' ? p.residual_color : p.hotspot_color;
     return {
-      fillColor: feature.properties[colorProp] || '#2a2a2a',
+      fillColor: fill || '#2a2a2a',
       fillOpacity: 0.8,
       color: '#ffffff',
       weight: 1.5,
       opacity: 1.0
     };
   };
+  // Event handlers bound once per layer read the latest style through this ref.
+  const styleRef = useRef(styleFeature);
+  styleRef.current = styleFeature;
+
+  // Restyle in place when the layer tab or the sliders change (no remount, labels untouched).
+  useEffect(() => {
+    geoJsonLayerRef.current?.eachLayer((l: any) => l.setStyle(styleRef.current(l.feature)));
+  }, [mapLayer, predColors]);
 
   const onEachFeature = (feature: any, layer: L.Layer) => {
     const enName = feature.properties?.prefecture_en || '';
@@ -231,7 +241,7 @@ export default function MapVisualizer({
       },
       mouseout: (e) => {
         const target = e.target;
-        target.setStyle(styleFeature(feature));
+        target.setStyle(styleRef.current(feature));
       },
       click: (e) => {
         if (enName) setSelectedPrefecture(enName);
@@ -239,7 +249,8 @@ export default function MapVisualizer({
     });
   };
 
-  const geoJsonKey = `${mapLayer}-${shifts.migration}-${shifts.aging}-${shifts.vacancy}-${features.length}-${labelLang}`;
+  // Remount only when labels change language or the data first arrives; colour changes are handled by setStyle above.
+  const geoJsonKey = `${labelLang}-${spatialData.length}-${features.length}`;
 
   const japanBounds: L.LatLngBoundsExpression = [
     [24.0, 122.0], // Southwest coordinates

@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import { ArrowLeft, Layers, BarChart2, Table2, ChevronUp } from 'lucide-react';
+import { ArrowLeft, ChevronUp } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import InspectorPanel from '@/components/ModelDashboard/InspectorPanel';
 import SimulationControls from '@/components/ModelDashboard/SimulationControls';
@@ -26,7 +26,6 @@ const MapVisualizer = dynamic(
 );
 
 type MapLayer = 'prediction' | 'residual' | 'hotspot';
-type ActivePanel = 'controls' | 'leaderboard' | null;
 
 export default function ModelDashboard() {
   const [spatialData, setSpatialData] = useState<any[]>([]);
@@ -71,12 +70,6 @@ export default function ModelDashboard() {
     prediction: 'Predicted change vs national median (−3.06%)',
     residual: 'Actual − predicted (LOOCV)',
     hotspot: 'Moran\'s I Hotspots',
-  };
-
-  const layerColors: Record<MapLayer, string> = {
-    prediction: '#e27676',
-    residual: '#fc8d59',
-    hotspot: '#4575b4',
   };
 
   const legendItems: Record<MapLayer, { color: string; label: string }[]> = {

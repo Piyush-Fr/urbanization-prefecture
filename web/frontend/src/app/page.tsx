@@ -1,17 +1,13 @@
 "use client";
 
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
 import { TextEffect } from '@/components/motion-primitives/text-effect';
-import { MatrixText } from '@/components/motion-primitives/matrix-text';
 import { Highlight } from '@/components/Highlight';
 
-const AsciiMap = dynamic(() => import('@/components/AsciiMap'), { ssr: false });
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -285,9 +281,9 @@ export default function Home() {
         <div ref={phase1Ref} className="absolute z-0 text-center pointer-events-none text-black">
           <h3 className="text-6xl font-bold mb-4 tracking-widest opacity-20">JAPAN</h3>
         </div>
-        <img 
+        <img loading="lazy" decoding="async" 
           ref={niRef} 
-          src="/img/ni.png" 
+          src="/img/ni.webp" 
           alt="Ni" 
           className="absolute z-10 w-full h-full object-fill pointer-events-none drop-shadow-2xl" 
         />
@@ -314,9 +310,9 @@ export default function Home() {
 
           {/* Shrine Image (Parallax) */}
           <div className="w-full md:w-1/2 flex justify-center">
-            <img 
+            <img loading="lazy" decoding="async" 
               ref={shrineRef} 
-              src="/img/shrine.png" 
+              src="/img/shrine.webp" 
               alt="Shrine" 
               className="w-full max-w-md lg:max-w-lg object-contain drop-shadow-2xl" 
             />
@@ -330,9 +326,9 @@ export default function Home() {
         <div ref={phase2Ref} className="absolute z-0 text-center pointer-events-none text-white">
           <h3 className="text-6xl font-bold mb-4 tracking-widest opacity-20">POPULATION</h3>
         </div>
-        <img 
+        <img loading="lazy" decoding="async" 
           ref={honRef} 
-          src="/img/hon.png" 
+          src="/img/hon.webp" 
           alt="Hon" 
           className="absolute z-10 w-full h-full object-fill pointer-events-none drop-shadow-2xl" 
         />
@@ -343,15 +339,15 @@ export default function Home() {
         
         {/* Decorative Trees */}
         <div ref={tree1Ref} className="absolute left-[-10%] bottom-0 w-80 md:w-[500px] lg:w-[600px] z-0 opacity-80 pointer-events-none">
-          <img 
-            src="/img/tree2.png"
+          <img loading="lazy" decoding="async" 
+            src="/img/tree2.webp"
             alt="Tree Left"
             className="w-full h-full object-contain drop-shadow-2xl -scale-x-100"
           />
         </div>
         <div ref={tree2Ref} className="absolute right-[-10%] top-10 w-80 md:w-[500px] lg:w-[600px] z-0 opacity-80 pointer-events-none">
-          <img 
-            src="/img/tree2.png"
+          <img loading="lazy" decoding="async" 
+            src="/img/tree2.webp"
             alt="Tree Right"
             className="w-full h-full object-contain drop-shadow-2xl"
           />
@@ -403,15 +399,15 @@ export default function Home() {
         
         {/* Decorative Elements */}
         <div ref={buddhaRef} className="absolute left-[-10%] bottom-0 w-80 md:w-[400px] lg:w-[500px] z-0 opacity-80 pointer-events-none">
-          <img 
-            src="/img/buddha.png"
+          <img loading="lazy" decoding="async" 
+            src="/img/buddha.webp"
             alt="Buddha"
             className="w-full h-full object-contain drop-shadow-2xl"
           />
         </div>
         <div ref={lotusRef} className="absolute right-[-5%] bottom-10 w-64 md:w-[300px] lg:w-[400px] z-0 opacity-80 pointer-events-none">
-          <img 
-            src="/img/lotus.png"
+          <img loading="lazy" decoding="async" 
+            src="/img/lotus.webp"
             alt="Lotus"
             className="w-full h-full object-contain drop-shadow-2xl"
           />
@@ -461,16 +457,16 @@ export default function Home() {
         {/* Waves Container */}
         <div className="relative w-full flex items-end justify-center overflow-hidden bg-white">
           {/* Wave 2 (Background - drives the height of the container) */}
-          <img 
+          <img loading="lazy" decoding="async" 
             ref={wave2Ref}
-            src="/img/wavepng2.png" 
+            src="/img/wavepng2.webp" 
             alt="Wave Background" 
             className="relative w-full h-auto object-cover"
           />
           {/* Wave 1 (Foreground) */}
-          <img 
+          <img loading="lazy" decoding="async" 
             ref={wave1Ref}
-            src="/img/wavepng1.png" 
+            src="/img/wavepng1.webp" 
             alt="Wave Foreground" 
             className="absolute bottom-0 left-0 w-full h-auto object-cover z-10"
           />

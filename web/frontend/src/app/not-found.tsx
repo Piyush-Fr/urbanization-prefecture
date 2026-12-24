@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 
 export default function NotFound() {
   return (
@@ -19,7 +18,7 @@ export default function NotFound() {
         {/* Yotsuba Image */}
         <div className="relative w-full max-w-md aspect-square">
           <img
-            src="/error404.png"
+            src="/error404.webp"
             alt="404 - Not Found"
             className="w-full h-full object-contain"
           />

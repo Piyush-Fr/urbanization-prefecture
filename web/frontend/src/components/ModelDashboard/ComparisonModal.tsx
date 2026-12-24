@@ -1,8 +1,7 @@
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell, ReferenceLine } from 'recharts';
 import { X, ChevronDown } from 'lucide-react';
-import { getPrefectureInfo } from '@/lib/kanjiLookup';
-import { PREFECTURE_DATA } from '@/lib/kanjiLookup';
+import { getPrefectureInfo, PREFECTURE_DATA } from '@/lib/kanjiLookup';
 import { contributions, type Feature } from '@/lib/model';
 
 interface ComparisonModalProps {

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { ChevronUp, ChevronDown, Search } from 'lucide-react';
 import { getPrefectureInfo } from '@/lib/kanjiLookup';
 import { simulatedChange, type Feature, type Shifts } from '@/lib/model';
